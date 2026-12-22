@@ -297,10 +297,6 @@ select {
   opacity: 0;
   color: black;
 }
-#total b {
-  color: var(--gold);
-  font-size: 1.25em;
-}
 #corner {
   z-index: 1;
   position: absolute;
@@ -619,9 +615,6 @@ select {
   }
   #audio {
     width: 40px;
-  }
-  #total span {
-    display: none;
   }
   .rack {
     top: auto;

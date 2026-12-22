@@ -98,7 +98,7 @@ ${logo}
 <div id="sizes">${[2, 5, 9].map((n) => '<button><i style="height:' + n + 'px"></i></button>').join("")}</div></div>
 <div class="actions"><button id="clear">${icon.clear}<span></span></button><button id="done"><span></span> ★</button></div>
 </div>
-<nav><div id="total" hidden>${icon.pen}<span></span> <b>0</b></div><button id="audio"></button>
+<nav><button id="audio"></button>
 <label class="language">${icon.globe}<span></span><small>▼</small><select>${languages.map((l) => '<option value="' + l + '">' + copy[l].lang + "</option>").join("")}</select></label></nav>`;
 const input = $<HTMLInputElement>("input"),
   select = $<HTMLSelectElement>("select");
@@ -127,9 +127,6 @@ function ui() {
   const { phase: p } = game;
   $("#home").hidden = true;
   $("#corner").hidden = ["draw", "in", "out"].includes(p);
-  $("#total").hidden = p === "draw" && innerWidth < 700;
-  $("#total span").textContent = d.count;
-  $("#total b").textContent = String(game.count);
   $("#talk").hidden = p !== "wait" && p !== "react";
   $("#talk").textContent = game.dialogue;
   $("#impact").hidden = p !== "react";
